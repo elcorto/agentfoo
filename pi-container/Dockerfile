@@ -80,7 +80,7 @@ RUN <<EOF
 alias ll="ls -l"
 alias ..="cd .."
 
-# Of course pi doesn't have shell completions and yes someome else had to
+# Of course pi doesn't have shell completions and yes someone else had to
 # vibecode that :face_palm:
 $(npx --yes pi-completion@0.84.2-post1 bash)
 CATEOF
@@ -92,13 +92,14 @@ EOF
 # Since we mount ~/.pi/agent as a volume at runtime, this stuff needs to be
 # installed at runtime and can't be part of the image. But the install is
 # more-or-less a one-time thing, so that's ok. Run this script once from within
-# then container. After that use `pi update --extensions`.
+# the container. After that use `pi update --extensions`.
 #
-# pi checks for updates at every start and displays update info, which
-# is what we want. We don't pin versios treat them all as "latest". In the
-# install-with-cache layers above we need to pin, else the layer cache is used
-# after the initial build and updates are never checked for since the commands
-# are not executed. Only changing the versions will trigger.
+# pi checks for updates (pi itself and extensions) at every start and displays
+# update info, which is what we want. We don't pin extension versions and treat
+# them all as "latest". In the install-with-cache layers above we need to pin,
+# else the layer cache is used after the initial build and updates are never
+# checked for since the commands are not executed. Only changing the versions
+# will trigger.
 #
 # Fun docker note: when EOF is quoted like below as 'EOF', then the here
 # document does *not* do shell expansion (where the Dockerfile behaves like a
