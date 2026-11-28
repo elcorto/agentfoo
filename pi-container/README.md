@@ -61,6 +61,8 @@ Build: `build.sh`
 Run (example):
 
 ```sh
+# GH_TOKEN: `gh` needs a logged in user to work. We use a fine-grained PAT with
+# read-only perms.
 pi-container(){
     local pi_agent_home=$HOME/.pi-container/agent
     mkdir -p $pi_agent_home
@@ -68,6 +70,7 @@ pi-container(){
         -v $PWD:$PWD \
         -v $pi_agent_home:/root/.pi/agent \
         -e SOME_API_KEY \
+        -e GH_TOKEN \
         -w $PWD \
         $@ \
         pi-container:latest

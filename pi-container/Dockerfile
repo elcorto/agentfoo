@@ -86,17 +86,6 @@ $(npx --yes pi-completion@0.84.2-post1 bash)
 CATEOF
 EOF
 
-# `gh` needs a logged in user to work. We use a fine-grained PAT with read-only
-# perms.
-#
-# env=... works with docker, not with podman
-##RUN --mount=type=secret,id=GH_CLI_RO,env=GH_CLI_RO <<EOF
-##    gh auth login --with-token <<< $GH_CLI_RO
-##EOF
-RUN --mount=type=secret,id=GH_CLI_RO <<EOF
-    gh auth login --with-token < /run/secrets/GH_CLI_RO
-EOF
-
 # `pi install` installs into [container] ~/.pi/agent/{git,npm} --> [host]
 # ~/.pi-container/agent/{...} which persists them to disk.
 #
